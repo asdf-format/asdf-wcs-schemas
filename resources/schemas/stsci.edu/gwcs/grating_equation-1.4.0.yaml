@@ -1,0 +1,99 @@
+%YAML 1.1
+---
+$schema: "http://stsci.edu/schemas/yaml-schema/draft-01"
+id: "http://stsci.edu/schemas/gwcs/grating_equation-1.4.0"
+
+title: >
+  A grating equation model.
+description: |
+  Supports two models:
+   - Given incident angle and wavelength compute the refraction/diffraction angle.
+   - Given an incident angle and a refraction angle compute the wavelength.
+
+  When solving for the wavelength, the optional ``reference_wavelength``,
+  ``refractive_index``, ``refractive_index_derivative`` and
+  ``out_of_plane_angle`` properties give the grism form of the equation used
+  for FITS ``-GRA``/``-GRI`` spectral axes (Greisen et al. 2006, Eq. 70).
+  Without them it is the classic grating equation.
+
+examples:
+  -
+    - AnglesFromGratingEquation3D model.
+    - asdf-standard-1.6.0
+    - |
+        !<tag:stsci.edu:gwcs/grating_equation-1.4.0>
+          groove_density: 2700.0
+          order: 2.0
+          output: angle
+
+  -
+    - WavelengthFromGratingEquation model.
+    - asdf-standard-1.6.0
+    - |
+        !<tag:stsci.edu:gwcs/grating_equation-1.4.0>
+          groove_density: 2700.0
+          order: 2.0
+          output: wavelength
+
+  -
+    - WavelengthFromGrismEquation model.
+    - asdf-standard-1.6.0
+    - |
+        !<tag:stsci.edu:gwcs/grating_equation-1.4.0>
+          groove_density: 23000.0
+          order: 90.0
+          output: wavelength
+          reference_wavelength: 8.541738582455826e-07
+          refractive_index: 1.25
+          refractive_index_derivative: 1000.0
+          out_of_plane_angle: 0.02618
+
+allOf:
+  - $ref: "http://stsci.edu/schemas/asdf/transform/transform-1.4.0"
+  - type: object
+    properties:
+      groove_density:
+        description: |
+          The groove density of the grating
+        anyOf:
+          - type: number
+          - tag: "tag:stsci.edu:asdf/unit/quantity-1.*"
+      order:
+        description: |
+          Spectral order
+        type: number
+      output:
+        type: string
+        description: |
+          indicates which quantity the grating equation is solved for.
+        enum: [wavelength, angle]
+      reference_wavelength:
+        description: |
+          Reference wavelength for the grism form of the equation, in units
+          of length. Only used when ``output`` is ``wavelength``.
+        anyOf:
+          - type: number
+          - tag: "tag:stsci.edu:asdf/unit/quantity-1.*"
+      refractive_index:
+        description: |
+          Refractive index at the reference wavelength. Dimensionless. Only
+          used when ``output`` is ``wavelength``.
+        anyOf:
+          - type: number
+          - tag: "tag:stsci.edu:asdf/unit/quantity-1.*"
+      refractive_index_derivative:
+        description: |
+          Derivative of the refractive index with respect to wavelength, in
+          units of 1/length. Only used when ``output`` is ``wavelength``.
+        anyOf:
+          - type: number
+          - tag: "tag:stsci.edu:asdf/unit/quantity-1.*"
+      out_of_plane_angle:
+        description: |
+          Out-of-plane grating angle, in radians if a plain number. Only used
+          when ``output`` is ``wavelength``.
+        anyOf:
+          - type: number
+          - tag: "tag:stsci.edu:asdf/unit/quantity-1.*"
+    required: [groove_density, order, output]
+...

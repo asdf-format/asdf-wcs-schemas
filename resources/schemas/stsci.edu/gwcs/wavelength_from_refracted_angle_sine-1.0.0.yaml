@@ -1,0 +1,78 @@
+%YAML 1.1
+---
+$schema: "http://stsci.edu/schemas/yaml-schema/draft-01"
+id: "http://stsci.edu/schemas/gwcs/wavelength_from_refracted_angle_sine-1.0.0"
+
+title: >
+  Wavelength from the sine of the refracted angle on a FITS -GRA/-GRI spectral axis.
+description: |
+  Solves the grism wavelength equation (Greisen et al. 2006, Eq. 70) for the
+  wavelength, given the sine of the refracted angle. Unlike the
+  ``grating_equation`` wavelength model, the incident angle is a parameter
+  rather than an input, as the FITS ``-GRA``/``-GRI`` formalism fixes it for
+  the whole spectral axis. The model therefore has one input and one output,
+  and its inverse can be computed analytically rather than stored.
+
+examples:
+  -
+    - WavelengthFromRefractedAngleSine model.
+    - asdf-standard-1.6.0
+    - |
+        !<tag:stsci.edu:gwcs/wavelength_from_refracted_angle_sine-1.0.0>
+          groove_density: 23000.0
+          spectral_order: 90.0
+          incident_angle: 1.14661
+          reference_wavelength: 8.541738582455826e-07
+          refractive_index: 1.25
+          refractive_index_derivative: 1000.0
+          out_of_plane_angle: 0.02618
+
+allOf:
+  - $ref: "http://stsci.edu/schemas/asdf/transform/transform-1.4.0"
+  - type: object
+    properties:
+      groove_density:
+        description: |
+          Grating ruling density, in units of 1/length.
+        anyOf:
+          - type: number
+          - tag: "tag:stsci.edu:asdf/unit/quantity-1.*"
+      spectral_order:
+        description: |
+          Spectral order. Dimensionless.
+        anyOf:
+          - type: number
+          - tag: "tag:stsci.edu:asdf/unit/quantity-1.*"
+      incident_angle:
+        description: |
+          Incident grating angle, in radians if a plain number.
+        anyOf:
+          - type: number
+          - tag: "tag:stsci.edu:asdf/unit/quantity-1.*"
+      reference_wavelength:
+        description: |
+          Wavelength at the reference pixel, in units of length.
+        anyOf:
+          - type: number
+          - tag: "tag:stsci.edu:asdf/unit/quantity-1.*"
+      refractive_index:
+        description: |
+          Refractive index at the reference wavelength. Dimensionless.
+        anyOf:
+          - type: number
+          - tag: "tag:stsci.edu:asdf/unit/quantity-1.*"
+      refractive_index_derivative:
+        description: |
+          Derivative of the refractive index with respect to wavelength, in
+          units of 1/length.
+        anyOf:
+          - type: number
+          - tag: "tag:stsci.edu:asdf/unit/quantity-1.*"
+      out_of_plane_angle:
+        description: |
+          Out-of-plane grating angle, in radians if a plain number.
+        anyOf:
+          - type: number
+          - tag: "tag:stsci.edu:asdf/unit/quantity-1.*"
+    required: [groove_density, spectral_order, incident_angle, reference_wavelength, refractive_index, refractive_index_derivative, out_of_plane_angle]
+...

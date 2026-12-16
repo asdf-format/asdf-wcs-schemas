@@ -2,6 +2,9 @@
 ------------------
 
 - Drop support for Python 3.9. [#83]
+- Add gwcs-1.5.0 manifest with grating_equation-1.4.0, which adds optional
+  grism parameters for FITS ``-GRA``/``-GRI`` spectral axes, and new
+  refracted_angle_sine-1.0.0 and wavelength_from_refracted_angle_sine-1.0.0 schemas. [#88]
 
 0.5.0 (2025-06-11)
 ------------------
