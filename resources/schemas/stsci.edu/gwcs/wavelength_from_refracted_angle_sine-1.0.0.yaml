@@ -1,56 +1,36 @@
 %YAML 1.1
 ---
 $schema: "http://stsci.edu/schemas/yaml-schema/draft-01"
-id: "http://stsci.edu/schemas/gwcs/pixel_from_grism_wavelength-1.0.0"
+id: "http://stsci.edu/schemas/gwcs/wavelength_from_refracted_angle_sine-1.0.0"
 
 title: >
-  Pixel coordinate of a wavelength on a FITS -GRA/-GRI spectral axis.
+  Wavelength from the sine of the refracted angle on a FITS -GRA/-GRI spectral axis.
 description: |
-  The analytic inverse of the FITS ``-GRA``/``-GRI`` pixel-to-wavelength
-  transform: converts a wavelength into a pixel coordinate by solving the
-  grism wavelength equation (Greisen et al. 2006, Eq. 70) for the refracted
-  angle and then inverting the refracted-angle relation.
+  Solves the grism wavelength equation (Greisen et al. 2006, Eq. 70) for the
+  wavelength, given the sine of the refracted angle. Unlike the
+  ``grating_equation`` wavelength model, the incident angle is a parameter
+  rather than an input, as the FITS ``-GRA``/``-GRI`` formalism fixes it for
+  the whole spectral axis. The model therefore has one input and one output,
+  and its inverse can be computed analytically rather than stored.
 
 examples:
   -
-    - PixelFromGrismWavelength model.
+    - WavelengthFromRefractedAngleSine model.
     - asdf-standard-1.6.0
     - |
-        !<tag:stsci.edu:gwcs/pixel_from_grism_wavelength-1.0.0>
-          reference_pixel: 217.0
-          reference_wavelength: 8.541738582455826e-07
-          dispersion: 2.2975580183395555e-12
+        !<tag:stsci.edu:gwcs/wavelength_from_refracted_angle_sine-1.0.0>
           groove_density: 23000.0
           spectral_order: 90.0
           incident_angle: 1.14661
+          reference_wavelength: 8.541738582455826e-07
           refractive_index: 1.25
           refractive_index_derivative: 1000.0
           out_of_plane_angle: 0.02618
-          camera_angle: 0.01396
 
 allOf:
   - $ref: "http://stsci.edu/schemas/asdf/transform/transform-1.4.0"
   - type: object
     properties:
-      reference_pixel:
-        description: |
-          Pixel coordinate of the reference point (0-indexed), as a plain
-          number or in pixels.
-        anyOf:
-          - type: number
-          - tag: "tag:stsci.edu:asdf/unit/quantity-1.*"
-      reference_wavelength:
-        description: |
-          Wavelength at the reference pixel, in units of length.
-        anyOf:
-          - type: number
-          - tag: "tag:stsci.edu:asdf/unit/quantity-1.*"
-      dispersion:
-        description: |
-          Wavelength dispersion per pixel, in units of length per pixel.
-        anyOf:
-          - type: number
-          - tag: "tag:stsci.edu:asdf/unit/quantity-1.*"
       groove_density:
         description: |
           Grating ruling density, in units of 1/length.
@@ -66,6 +46,12 @@ allOf:
       incident_angle:
         description: |
           Incident grating angle, in radians if a plain number.
+        anyOf:
+          - type: number
+          - tag: "tag:stsci.edu:asdf/unit/quantity-1.*"
+      reference_wavelength:
+        description: |
+          Wavelength at the reference pixel, in units of length.
         anyOf:
           - type: number
           - tag: "tag:stsci.edu:asdf/unit/quantity-1.*"
@@ -88,11 +74,5 @@ allOf:
         anyOf:
           - type: number
           - tag: "tag:stsci.edu:asdf/unit/quantity-1.*"
-      camera_angle:
-        description: |
-          Camera angle, in radians if a plain number.
-        anyOf:
-          - type: number
-          - tag: "tag:stsci.edu:asdf/unit/quantity-1.*"
-    required: [reference_pixel, reference_wavelength, dispersion, groove_density, spectral_order, incident_angle, refractive_index, refractive_index_derivative, out_of_plane_angle, camera_angle]
+    required: [groove_density, spectral_order, incident_angle, reference_wavelength, refractive_index, refractive_index_derivative, out_of_plane_angle]
 ...
